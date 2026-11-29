@@ -1401,3 +1401,31 @@ body {
 #root .dashboard .cfb-game .cfb-date {
   font-size: 13px;
 }
+
+#root .dashboard .panels :is(.panel, .trello-tasks .task-list) {
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-y: contain;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+  --card-scroll-thumb: #7888a4;
+}
+
+#root .dashboard .panels .panel.weather-panel {
+  --card-scroll-thumb: #ad825f;
+}
+
+#root .dashboard .panels :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar {
+  width: 22px;
+}
+
+#root .dashboard .panels :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar-track {
+  background: #171c29;
+  border-radius: 11px;
+}
+
+#root .dashboard .panels :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar-thumb {
+  min-height: 44px;
+  background: var(--card-scroll-thumb);
+  border: 2px solid #171c29;
+  border-radius: 11px;
+}
