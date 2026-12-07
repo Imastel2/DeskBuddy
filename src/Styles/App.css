@@ -92,7 +92,7 @@
 }
 
 .panel h2::before {
-  content: '';
+  content: "";
   width: 6px;
   height: 6px;
   flex-shrink: 0;
@@ -150,7 +150,7 @@
 }
 
 .task::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 3px;
   left: 0;
@@ -193,7 +193,7 @@
 }
 
 .spotify-panel::before {
-  content: '♫';
+  content: "♫";
   display: grid;
   place-items: center;
   width: 76px;
@@ -214,7 +214,7 @@
 }
 
 .spotify-panel::after {
-  content: 'Your music, at a glance';
+  content: "Your music, at a glance";
   color: #a1af94;
   font-size: 11px;
 }
@@ -225,65 +225,6 @@
   gap: 18px;
   align-items: stretch;
   min-height: 0;
-}
-
-.football-ticker {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #403c35;
-  border-radius: 12px;
-  background: #171714;
-}
-
-.football-ticker::before {
-  content: 'CFB';
-  position: absolute;
-  inset: 0 auto 0 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  border-right: 1px solid #4a3d2d;
-  background: #30271d;
-  color: #f3b568;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 1px;
-}
-
-.ticker-track {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  width: max-content;
-  flex-shrink: 0;
-  padding: 0 24px 0 68px;
-  animation: ticker-scroll 30s linear infinite;
-}
-
-.ticker-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-.ticker-item strong {
-  color: #e8e0d3;
-  font-weight: 550;
-}
-
-.ticker-item > span {
-  color: #9e9484;
-  font-size: 11px;
-}
-
-.football-ticker:hover .ticker-track {
-  animation-play-state: paused;
 }
 
 .clock {
@@ -308,33 +249,6 @@
   color: #a99f90;
   font-size: 12px;
   letter-spacing: 0.6px;
-}
-
-@keyframes ticker-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
-
-  .football-ticker {
-    overflow-x: auto;
-  }
-
-  .football-ticker::before {
-    display: none;
-  }
-
-  .ticker-track {
-    padding-left: 16px;
-  }
 }
 
 @media (max-width: 650px) {
@@ -743,110 +657,6 @@
   outline-offset: 3px;
 }
 
-.cfb-ticker {
-  padding-left: 62px;
-  border-color: #514536;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #201e19, #171714);
-  box-shadow: inset 0 1px 0 #ffffff05;
-}
-
-.cfb-ticker::before {
-  width: 62px;
-  border-right: 1px solid #675034;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 1.2px;
-}
-
-.cfb-ticker .cfb-track {
-  gap: 0;
-  padding: 0;
-  animation-name: cfb-scroll;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.cfb-group {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 0;
-}
-
-.cfb-ticker .cfb-game {
-  gap: 12px;
-  padding: 10px 24px;
-  border-right: 1px solid #ffffff12;
-  font-variant-numeric: tabular-nums;
-}
-
-.cfb-game strong {
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.3px;
-}
-
-.cfb-game .cfb-versus {
-  color: #ffffff;
-  font-size: 12px;
-}
-
-.cfb-game .cfb-final {
-  padding: 5px 8px;
-  border: 1px solid #13056135;
-  border-radius: 6px;
-  background: #13056112;
-  color: #e70707;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-}
-
-.cfb-game .cfb-date {
-  color: #ffffff;
-  font-size: 12px;
-}
-
-.cfb-message {
-  margin: 0;
-  padding: 8px 16px;
-  color: #a99fc1;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.cfb-message.cfb-error {
-  color: #ffb5a8;
-}
-
-@keyframes cfb-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cfb-ticker .cfb-track {
-    animation: none;
-  }
-
-  .cfb-group[aria-hidden='true'] {
-    display: none;
-  }
-
-  .cfb-ticker {
-    padding-left: 0;
-    overflow-x: auto;
-  }
-}
-
 /* Remove the decorative box and its empty space. */
 .trello-tasks .task::before {
   content: none;
@@ -870,14 +680,15 @@
   font-weight: 700;
 }
 
-/* Keep the heading visible; scroll the tasks below it. */
+/* Scroll the entire Trello card. */
 .panel.trello-tasks {
   display: flex;
   flex-direction: column;
   height: 100%;
   max-height: 380px;
   min-height: 0;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .trello-tasks .tasks-heading,
@@ -887,30 +698,8 @@
 }
 
 .trello-tasks .task-list {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
+  flex: 0 0 auto;
   align-content: start;
-  padding-right: 10px;
-  scrollbar-gutter: stable;
-  overscroll-behavior-y: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #a08256 #ffffff05;
-}
-
-.trello-tasks .task-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.trello-tasks .task-list::-webkit-scrollbar-track {
-  background: #ffffff05;
-  border-radius: 6px;
-}
-
-.trello-tasks .task-list::-webkit-scrollbar-thumb {
-  background: #a08256;
-  border-radius: 6px;
 }
 
 .trello-tasks .task-list:focus-visible {
@@ -1044,11 +833,6 @@
     margin-bottom: 10px;
   }
 
-  .account-shell .trello-tasks .task-list {
-    min-height: 0;
-    overflow-y: auto;
-  }
-
   .account-shell .spotify-live {
     gap: 8px;
   }
@@ -1122,7 +906,9 @@
 #root .dashboard .panels > .panel {
   border: 1px solid #ffffff1a;
   border-radius: 16px;
-  box-shadow: inset 0 1px 0 #ffffff0a, 0 10px 26px #00000030;
+  box-shadow:
+    inset 0 1px 0 #ffffff0a,
+    0 10px 26px #00000030;
 }
 
 #root .dashboard .header-weather > span {
@@ -1251,20 +1037,9 @@ body {
   box-shadow: inset 0 0 0 1px #65ca9c66;
 }
 
-#root .dashboard .header-weather,
-#root .dashboard .football-ticker {
+#root .dashboard .header-weather {
   background: #171a29;
   border-color: var(--miami-border);
-}
-
-#root .dashboard .cfb-ticker::before {
-  background: linear-gradient(160deg, #3b2033, #211626);
-  border-right-color: #f0799138;
-  color: #ffa1b4;
-}
-
-#root .dashboard .cfb-game strong {
-  color: var(--miami-text);
 }
 
 #root .account-toolbar {
@@ -1376,10 +1151,6 @@ body {
     max-height: none;
     border-radius: 24px;
   }
-
-  #root .dashboard .dashboard-footer .football-ticker {
-    border-radius: 0;
-  }
 }
 
 #root .dashboard .header-weather {
@@ -1388,42 +1159,34 @@ body {
   padding: 0;
 }
 
-#root .dashboard .cfb-ticker::before {
-  font-size: 14px;
-}
-
-#root .dashboard .cfb-game strong {
-  font-size: 16px;
-}
-
-#root .dashboard .cfb-game .cfb-versus,
-#root .dashboard .cfb-game .cfb-final,
-#root .dashboard .cfb-game .cfb-date {
-  font-size: 13px;
-}
-
 #root .dashboard .panels :is(.panel, .trello-tasks .task-list) {
   touch-action: pan-y pinch-zoom;
   overscroll-behavior-y: contain;
   scrollbar-width: auto;
   scrollbar-color: auto;
-  --card-scroll-thumb: #7888a4;
-}
-
-#root .dashboard .panels .panel.weather-panel {
   --card-scroll-thumb: #ad825f;
 }
 
-#root .dashboard .panels :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar {
+#root
+  .dashboard
+  .panels
+  :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar {
   width: 22px;
 }
 
-#root .dashboard .panels :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar-track {
+#root
+  .dashboard
+  .panels
+  :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar-track {
   background: #171c29;
+  margin-block: 40px;
   border-radius: 11px;
 }
 
-#root .dashboard .panels :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar-thumb {
+#root
+  .dashboard
+  .panels
+  :is(.panel, .trello-tasks .task-list)::-webkit-scrollbar-thumb {
   min-height: 44px;
   background: var(--card-scroll-thumb);
   border: 2px solid #171c29;
